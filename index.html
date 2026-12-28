@@ -50,7 +50,7 @@ nav .links a:hover,nav .links a:focus-visible{opacity:1;text-decoration:underlin
 <nav>
   <a class="name" href="#top">Alex · DeepBlueGuide</a>
   <div class="links">
-    <a href="#story">Story</a><a href="#problem">The problem</a><a href="#research">Research</a><a href="#build">How I built it</a><a href="#ai">AI use</a><a href="#next">Next</a>
+    <a href="#story">Story</a><a href="#problem">The problem</a><a href="#research">Research</a><a href="#build">How I built it</a><a href="#next">Next</a>
   </div>
 </nav>
 
@@ -227,8 +227,23 @@ figcaption{font-size:15px;color:var(--soft);margin-top:6px}
       <li><strong>Vibrio bacteria</strong><span>Estimates risk from water temperature and shows simple safety steps as picture cards.</span></li>
       <li><strong>Parasites</strong><span>Notes on parasites some fish carry, and how to eat them safely.</span></li>
     </ul>
-    <div class="todo"><b>Write this part (about 80–120 words)</b>
-      How did you check your information? Which sources did you trust (NOAA Fisheries, FishBase, state wildlife agencies)? Describe one data mistake you found and fixed.
+    <h3 class="gal-title">How I checked my data</h3>
+    <style>
+    .fix{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+    .fix h4{font-family:Sora,sans-serif;margin:0 0 12px;font-size:17px}
+    .fix .r{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+    .fix .r b{color:var(--soft);font-weight:600}
+    .fix del{color:var(--bad)}
+    .fix .tag{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;background:var(--alt)}
+    </style>
+    <div class="two">
+    <p class="lead" style="margin-top:0">For every species, I used trusted sources like NOAA Fisheries and state wildlife agencies, and I added the source for each fact to my data file. When I reviewed my data with help from AI, it flagged entries that looked wrong, but I still had to check each one myself. One mistake was the Spanish mackerel, which I had listed in Honolulu. When I looked it up on NOAA Fisheries, I learned that it lives in the Atlantic Ocean and the Gulf of Mexico, not Hawaii, so I removed Honolulu from its locations. This taught me that one small data mistake can make the whole app show the wrong fish.</p>
+    <div class="fix" aria-label="Before and after the Spanish mackerel location fix">
+      <h4>Spanish mackerel locations</h4>
+      <div class="r"><b>Before</b><span><span class="tag">Miami</span><span class="tag">Key West</span><span class="tag"><del>Honolulu</del></span></span></div>
+      <div class="r"><b>After</b><span><span class="tag">Miami</span><span class="tag">Key West</span></span></div>
+      <div class="r"><b>Source</b><span>NOAA Fisheries: Atlantic Ocean and Gulf of Mexico</span></div>
+    </div>
     </div>
   </div>
 </section>
@@ -288,39 +303,6 @@ figcaption{font-size:15px;color:var(--soft);margin-top:6px}
     </div>
     <div class="todo"><b>Write this part (about 60–100 words)</b>
       Which problem was hardest for you, and what did you feel and do when it didn't work? This is where admissions readers see your persistence.
-    </div>
-  </div>
-</section>
-
-<!-- ===== AI use ===== -->
-<style>
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
-.col{border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
-.col.me{border:2px solid var(--sea)}
-:root[data-theme=dark] .col.me{border-color:var(--sky)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .col.me{border-color:var(--sky)}}
-.col ul{margin:0;padding-left:20px}
-@media(max-width:700px){.cols{grid-template-columns:1fr}}
-</style>
-<section class="band" id="ai">
-  <div class="wrap">
-    <h2>How I used AI, honestly</h2>
-    <p class="lead">I used Claude, an AI assistant made by Anthropic, as a coding helper. Here is what it did and what I did. This matches what I disclosed to the Congressional App Challenge.</p>
-    <!-- Keep this section the same as your CAC answer. If anything changes, change it in both places. -->
-    <div class="cols">
-      <div class="col"><h3>Claude helped with</h3><ul>
-        <li>The first version of app.js, the JavaScript that runs the app</li>
-        <li>Two Python scripts: build_data.py and fetch_anomaly.py</li>
-        <li>Showing how to connect to Open-Meteo and NOAA data</li>
-        <li>Finding the causes of bugs</li>
-      </ul></div>
-      <div class="col me"><h3>I did</h3><ul>
-        <li>The idea and the ocean climate research</li>
-        <li>Choosing every feature and how it should look</li>
-        <li>index.html and style.css, including the home screen and safety cards</li>
-        <li>Researching species and writing the three data files with sources</li>
-        <li>Checking and fixing data errors, and testing the live data</li>
-      </ul></div>
     </div>
   </div>
 </section>
